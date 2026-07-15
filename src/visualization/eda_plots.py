@@ -1,5 +1,5 @@
 """
-رسومات استكشاف البيانات (EDA) لمشروع كشف الاحتيال.
+Exploratory Data Analysis (EDA) plots for the fraud detection project.
 """
 
 import os
@@ -12,17 +12,17 @@ from src.utils.config import FIGURES_DIR
 
 def plot_class_distribution(df: pd.DataFrame, save: bool = True) -> None:
     """
-    رسم بياني لعدد المعاملات العادية مقابل معاملات الاحتيال.
+    Plot the count of normal transactions vs fraud transactions.
 
     Args:
-        df (pd.DataFrame): البيانات، لازم تحتوي على عمود 'Class'.
-        save (bool): لو True، يحفظ الرسمة في reports/figures/
+        df (pd.DataFrame): The data, must contain a 'Class' column.
+        save (bool): If True, saves the plot to reports/figures/
     """
     counts = df["Class"].value_counts()
     counts.plot(kind="bar", color=["steelblue", "crimson"])
-    plt.title("توزيع الفئات (0 = عادي، 1 = احتيال)")
+    plt.title("Class Distribution (0 = Normal, 1 = Fraud)")
     plt.xlabel("Class")
-    plt.ylabel("العدد")
+    plt.ylabel("Number")
     plt.tight_layout()
 
     if save:
@@ -33,20 +33,20 @@ def plot_class_distribution(df: pd.DataFrame, save: bool = True) -> None:
 
 def plot_amount_distribution(df: pd.DataFrame, save: bool = True) -> None:
     """
-    مقارنة توزيع قيمة المعاملة (Amount) بين المعاملات العادية والاحتيالية.
+    Compare the distribution of transaction Amount between normal and fraud transactions.
 
     Args:
-        df (pd.DataFrame): البيانات، لازم تحتوي على 'Amount' و 'Class'.
-        save (bool): لو True، يحفظ الرسمة في reports/figures/
+        df (pd.DataFrame): The data, must contain 'Amount' and 'Class'.
+        save (bool): If True, saves the plot to reports/figures/
     """
     fraud = df[df["Class"] == 1]["Amount"]
     normal = df[df["Class"] == 0]["Amount"]
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
     axes[0].hist(normal, bins=50, color="steelblue")
-    axes[0].set_title("قيمة المعاملات العادية")
+    axes[0].set_title("Normal Transactions")
     axes[1].hist(fraud, bins=50, color="crimson")
-    axes[1].set_title("قيمة معاملات الاحتيال")
+    axes[1].set_title("Fraud Transactions")
     plt.tight_layout()
 
     if save:
@@ -57,21 +57,21 @@ def plot_amount_distribution(df: pd.DataFrame, save: bool = True) -> None:
 
 def plot_time_distribution(df: pd.DataFrame, save: bool = True) -> None:
     """
-    توزيع المعاملات عبر الزمن (عمود Time) لكل فئة.
+    Distribution of transactions over time (Time column) for each class.
 
     Args:
-        df (pd.DataFrame): البيانات، لازم تحتوي على 'Time' و 'Class'.
-        save (bool): لو True، يحفظ الرسمة في reports/figures/
+        df (pd.DataFrame): The data, must contain 'Time' and 'Class'.
+        save (bool): If True, saves the plot to reports/figures/
     """
     fraud = df[df["Class"] == 1]["Time"]
     normal = df[df["Class"] == 0]["Time"]
 
     plt.figure(figsize=(12, 5))
-    plt.hist(normal, bins=50, alpha=0.6, label="عادي", color="steelblue")
-    plt.hist(fraud, bins=50, alpha=0.6, label="احتيال", color="crimson")
-    plt.title("توزيع المعاملات عبر الزمن")
-    plt.xlabel("Time (بالثواني من أول معاملة)")
-    plt.ylabel("العدد")
+    plt.hist(normal, bins=50, alpha=0.6, label="Normal", color="steelblue", edgecolor='black')
+    plt.hist(fraud, bins=50, alpha=0.6, label="Fraud", color="crimson")
+    plt.title("Transaction Distribution Over Time")
+    plt.xlabel("Time (seconds since first transaction)")
+    plt.ylabel("Count")
     plt.legend()
     plt.tight_layout()
 
