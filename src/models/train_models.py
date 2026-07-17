@@ -114,7 +114,7 @@ def print_detailed_report(model, X_test, y_test) -> None:
     y_pred = model.predict(X_test)
 
     print("\nClassification Report:")
-    print(classification_report(y_test, y_pred, target_names=["عادي", "احتيال"]))
+    print(classification_report(y_test, y_pred, target_names=["Normal", "Fraud"]))
 
     print("Confusion Matrix:")
     print(confusion_matrix(y_test, y_pred))
@@ -131,4 +131,4 @@ def save_model(model, filename: str) -> None:
     os.makedirs(MODELS_DIR, exist_ok=True)
     path = os.path.join(MODELS_DIR, filename)
     joblib.dump(model, path)
-    print(f"تم حفظ الموديل في: {path}")
+    print(f"Saved at {path}")

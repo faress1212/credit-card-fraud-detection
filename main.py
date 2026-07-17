@@ -44,12 +44,12 @@ def main():
 
     # 5. مقارنة أداء الموديلات
     performance_table = build_performance_table(models, X_test, y_test)
-    print("\nمقارنة أداء الموديلات:")
+    print("\n Models Performance")
     print(performance_table.round(4))
 
     # 6. تقرير تفصيلي لأفضل موديل حسب roc_auc
     best_model_name = performance_table["roc_auc"].idxmax()
-    print(f"\nتقرير تفصيلي لأفضل موديل (حسب ROC-AUC): {best_model_name}")
+    print(f"\nThe Best Model is (Accoding to ROC-AUC): {best_model_name}")
     print_detailed_report(models[best_model_name], X_test, y_test)
 
     # 7. حفظ أفضل موديل
